@@ -15,10 +15,10 @@ add_event("OOP101", "Nesne Yönelimli Programlama", "Yazılım", "2025-12-23", "
 add_event("DP202", "Tasarım Desenleri Atölyesi", "Yazılım", "2025-12-27", "12:00", "D-101", 70)
 
 print("\n=== ETKİNLİK KAYITLARI ===")
-register("2407231077", "OOP101")
+register("2407231003", "OOP101")
 register("2407231001", "OOP101")
 register("2407231002", "DP202")
-register("2407231077", "DP202")
+register("2407231003", "DP202")
 
 print("\n=== RAPORLAR ===")
 
