@@ -6,7 +6,7 @@ from reports import popular_events, active_students, club_statistics
 
 print("=== ÖĞRENCİ EKLEME ===")
 # İsimler güncellendi, ilgi alanları OOP temasına uygun bırakıldı
-add_student("2407231077", "Melek Efe", "Makine", 2, ["OOP", "Müzik"])
+add_student("2407231003", "Melek Efe", "Makine", 2, ["OOP", "Müzik"])
 add_student("2407231001", "AYŞE Demir", "Bilgisayar", 3, ["OOP"])
 add_student("2407231002", "Mehmet Ege", "Endüstri", 1, ["Java"])
 
