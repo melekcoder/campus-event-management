@@ -1,12 +1,14 @@
 # students.py
-from data_store import students
+from data_store import students, events
 
-def add_student(id, name, department, grade, clubs):
-    if id in students:
+
+def add_student(student_id, name, department, grade, clubs):
+    """Yeni öğrenci ekler. Başarılıysa True, değilse False döndürür."""
+    if student_id in students:
         print("Bu ID zaten mevcut.")
-        return
+        return False
 
-    students[id] = {
+    students[student_id] = {
         "name": name,
         "department": department,
         "grade": grade,
@@ -14,18 +16,29 @@ def add_student(id, name, department, grade, clubs):
         "events": set()
     }
 
-    print(f"{id} numaralı öğrenci eklendi.")
+    print(f"{student_id} numaralı öğrenci eklendi.")
+    return True
 
-def remove_student(id):
-    if id not in students:
+
+def remove_student(student_id):
+    """Öğrenciyi siler ve kayıtlı olduğu etkinliklerden de çıkarır."""
+    if student_id not in students:
         print("Öğrenci bulunamadı.")
-        return
+        return False
 
-    del students[id]
-    print(f"{id} numaralı öğrenci silindi.")
+    # Silinen öğrenci etkinliklerin katılımcı listesinde kalmasın
+    for event_code in students[student_id]["events"]:
+        if event_code in events:
+            events[event_code]["participants"].discard(student_id)
 
-def get_student(id):
-    return students.get(id)
+    del students[student_id]
+    print(f"{student_id} numaralı öğrenci silindi.")
+    return True
+
+
+def get_student(student_id):
+    return students.get(student_id)
+
 
 def list_students():
     return list(students.values())
